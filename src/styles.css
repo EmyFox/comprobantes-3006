@@ -1924,3 +1924,563 @@ textarea:focus::placeholder { opacity:.55; }
     transition-duration: 0.01ms !important;
   }
 }
+/* ============================================================
+   Ajustes 2026 â€” una sola hoja + interfaz mÃ³vil despejada
+   ============================================================ */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.notice svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.notice-pay {
+  margin-top: 16px;
+  background: #FFF9EA;
+  border: 1px solid #E9D9A8;
+  color: #5c4712;
+}
+
+.notice-pay svg {
+  color: #A57F2C;
+}
+
+.notice-pay strong {
+  display: block;
+  color: #611232;
+  font-size: 13.5px;
+}
+
+.notice-pay p {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.step-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 2px 0;
+  color: #475467;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.step-note svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #1E5B4F;
+}
+
+.exam-item {
+  position: relative;
+  display: grid;
+  gap: 6px;
+}
+
+.exam-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.exam-item-head > span {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.exam-item .delete-exam {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.exam-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.exam-input-wrap input {
+  padding-left: 38px;
+  padding-right: 44px;
+}
+
+.exam-input-icon {
+  position: absolute;
+  left: 13px;
+  color: #667085;
+  pointer-events: none;
+}
+
+.exam-clear {
+  position: absolute;
+  right: 5px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #667085;
+  cursor: pointer;
+}
+
+.exam-clear:hover {
+  background: #f2f4f7;
+}
+
+.exam-suggest {
+  position: relative;
+  margin-top: 2px;
+  max-height: 236px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid #d0d5dd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(97 18 50 / 12%);
+}
+
+.exam-suggest-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 0;
+  border-bottom: 1px solid #edf0f4;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exam-suggest-option:hover {
+  background: #FFFBF0;
+}
+
+.exam-suggest-number {
+  flex: 0 0 auto;
+  min-width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #E6D194;
+  border-radius: 8px;
+  background: #fdf0f2;
+  color: #9B2247;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.exam-suggest-name {
+  color: #161A1D;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.exam-suggest-note {
+  padding: 9px 12px;
+  background: #f8fafc;
+  color: #667085;
+  font-size: 11px;
+}
+
+/* TelÃ©fono: menos tarjetas, menos sombras, controles grandes y claros */
+@media (max-width: 680px) {
+  .app-shell {
+    width: calc(100% - 20px);
+    padding: 10px 0 calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    padding-bottom: 10px;
+  }
+
+  .app-brand {
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .app-brand > div {
+    min-width: 0;
+  }
+
+  .app-brand strong {
+    display: block;
+    max-width: 210px;
+    font-size: 12.5px;
+    line-height: 1.15;
+  }
+
+  .app-brand span:not(.brand-mark) {
+    font-size: 10.5px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .help-button {
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .progress-steps {
+    margin: 4px auto 12px;
+    padding: 6px 4px;
+    border-radius: 12px;
+  }
+
+  .progress-item,
+  .progress-item.clickable {
+    gap: 3px;
+    font-size: 9.5px;
+  }
+
+  .progress-dot {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .wizard-card,
+  .review-main,
+  .done-card {
+    padding: 16px 14px;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+
+  .intro {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .intro-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .intro h1,
+  .review-heading h1,
+  .done-card h1 {
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .intro p,
+  .review-heading p,
+  .done-card p {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .review-heading {
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .intro h1::after,
+  .review-heading h1::after {
+    bottom: -4px;
+    width: 36px;
+  }
+
+  .big-action {
+    min-height: 74px;
+    padding: 12px;
+    gap: 12px;
+    border-width: 1.5px;
+    border-radius: 14px;
+  }
+
+  .big-action-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
+
+  .big-action strong {
+    font-size: 15px;
+  }
+
+  .big-action small {
+    font-size: 12px;
+  }
+
+  .fields-card {
+    gap: 12px;
+  }
+
+  .field {
+    gap: 6px;
+  }
+
+  .field > span,
+  .exams-heading p {
+    font-size: 12.5px;
+  }
+
+  input {
+    height: 48px;
+    border-width: 1.5px;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+
+  .exams-card {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
+  .exams-heading {
+    gap: 8px;
+  }
+
+  .exams-heading h2 {
+    font-size: 16px;
+  }
+
+  .add-button {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .continue-button,
+  .generate-button {
+    position: sticky;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    min-height: 52px;
+    border-radius: 13px;
+    font-size: 16px;
+  }
+
+  .notice {
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 12.5px;
+  }
+
+  .notice-pay strong {
+    font-size: 13px;
+  }
+
+  .whatsapp-mandatory {
+    padding: 10px 12px;
+    border-width: 1.5px;
+    font-size: 12px;
+  }
+
+  .preview-frame {
+    min-height: 0;
+    max-height: 220px;
+  }
+
+  .preview-frame img {
+    max-height: 205px;
+  }
+
+  .preview-card {
+    padding: 12px;
+  }
+
+  .voucher-side {
+    gap: 10px;
+  }
+
+  .saved-profile-card {
+    padding: 11px;
+  }
+
+  .remember-row {
+    margin-top: 10px;
+    padding: 11px;
+  }
+
+  .remember-row strong {
+    font-size: 12.5px;
+  }
+
+  .remember-row small {
+    font-size: 11px;
+  }
+
+  .done-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+
+  .done-card {
+    padding: 20px 14px;
+  }
+
+  .done-card .continue-button {
+    font-size: 14px;
+  }
+
+  .pwa-install-banner {
+    margin: 8px auto 10px;
+    padding: 10px;
+    border-width: 1.5px;
+    border-radius: 12px;
+  }
+
+  .pwa-install-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .pwa-install-copy strong {
+    font-size: 13px;
+  }
+
+  .pwa-install-copy span {
+    font-size: 11.5px;
+  }
+
+  .pwa-install-btn {
+    min-height: 42px;
+    font-size: 13px;
+  }
+
+  .exam-item .delete-exam {
+    width: 38px;
+    height: 38px;
+  }
+
+  .exam-input-wrap input {
+    height: 52px;
+  }
+
+  .exam-item-head > span {
+    font-size: 13px;
+  }
+
+  /* Menos ruido: sin animaciones decorativas en telÃ©fono */
+  .brand-mark,
+  .intro-icon,
+  .progress-dot,
+  .progress-item.current .progress-dot,
+  .help-number,
+  .done-icon,
+  .done-icon::after,
+  .big-action::after,
+  .continue-button::before,
+  .generate-button::before,
+  .intro h1::after,
+  .review-heading h1::after {
+    animation: none !important;
+  }
+
+  .big-action:hover,
+  .preview-card:hover,
+  .saved-profile-card:hover,
+  .continue-button:hover,
+  .generate-button:hover,
+  .preview-frame:hover img {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .continue-button:hover,
+  .generate-button:hover {
+    background: var(--guinda);
+  }
+}
+
+@media (max-width: 430px) {
+  .app-brand strong {
+    max-width: 158px;
+    font-size: 12px;
+  }
+
+  .help-button {
+    padding: 7px 9px;
+    font-size: 11.5px;
+  }
+
+  .intro h1,
+  .review-heading h1,
+  .done-card h1 {
+    font-size: 20px;
+  }
+
+  .progress-item,
+  .progress-item.clickable {
+    font-size: 9px;
+  }
+}
+
+/* Instalar + cerrar en el mismo renglÃ³n */
+.pwa-install-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.pwa-install-actions .pwa-install-close {
+  flex: 0 0 auto;
+}
+
+/* Nota de pago oficial */
+.notice-pay-official {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px dashed #E3CF96;
+  color: #9B2247;
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.notice-pay-official svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.notice-pay-official b {
+  color: #611232;
+}
+
+@media (max-width: 680px) {
+  .pwa-install-actions {
+    width: 100%;
+  }
+
+  .pwa-install-actions .pwa-install-btn {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .pwa-install-actions .pwa-install-close {
+    width: 42px;
+    height: 42px;
+  }
+
+  .notice-pay-official {
+    font-size: 12px;
+  }
+}

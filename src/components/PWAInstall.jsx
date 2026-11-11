@@ -85,12 +85,14 @@ export default function PWAInstall() {
           <strong>Instala la app Oficina 3006</strong>
           <span>Un toque y la tienes como app en tu celular — funciona sin internet</span>
         </div>
-        <button type="button" className="pwa-install-btn" onClick={handleInstall}>
-          <Download size={16} /> Instalar
-        </button>
-        <button type="button" className="pwa-install-close" onClick={() => setDeferredPrompt(null)} aria-label="Cerrar">
-          <X size={16} />
-        </button>
+        <div className="pwa-install-actions">
+          <button type="button" className="pwa-install-btn" onClick={handleInstall}>
+            <Download size={16} /> Instalar
+          </button>
+          <button type="button" className="pwa-install-close" onClick={() => setDeferredPrompt(null)} aria-label="Cerrar">
+            <X size={16} />
+          </button>
+        </div>
       </div>
     )
   }

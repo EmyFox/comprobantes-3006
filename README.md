@@ -11,7 +11,10 @@ backend, no sube fotografías y no envía datos automáticamente a terceros.
   12 MB para mantener el flujo usable en teléfonos.
 - Captura de nombre, matrícula, etapa, oficina y una o más materias.
 - Catálogo de materias con búsqueda tolerante a mayúsculas y acentos.
-- Generación de PDF con `pdf-lib`, paginación y comprobante sin cubrir el texto.
+- Generación de PDF con `pdf-lib` en **una sola hoja**: el texto se ajusta solo
+  (fuente y columnas) y el comprobante se escala completo, sin recortes ni
+  páginas extra. Si el contenido es imposible de encajar, se avisa en vez de
+  perder información.
 - Almacenamiento local opcional de datos básicos mediante IndexedDB.
 - Instalación como PWA en Android, iOS y navegadores de escritorio.
 - Interfaz accesible: objetivos táctiles amplios, foco visible y respeto por

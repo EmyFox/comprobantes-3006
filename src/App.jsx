@@ -381,8 +381,20 @@ export default function App() {
       setExamQueries({})
       setOpenExamIndex(null)
       goToStep(3)
-    } catch {
-      setError('No se pudo crear el PDF. Intenta con otra foto o PDF.')
+    } catch (err) {
+      const messages = {
+        PDF_MULTIPLE_PAGES:
+          'Ese PDF tiene varias hojas. Sube solo la hoja del comprobante o una foto del pago.',
+        PDF_UNREADABLE:
+          'No pudimos leer ese PDF. Vuelve a exportarlo o sube una foto del comprobante.',
+        IMAGE_UNREADABLE:
+          'No pudimos abrir esa foto. Intenta con otra o con el PDF del comprobante.',
+        IMAGE_ENCODE_FAILED:
+          'No pudimos preparar esa foto. Intenta con otra o con el PDF del comprobante.',
+        CONTENT_TOO_LONG:
+          'Hay demasiadas materias o texto para una sola hoja. Quita algunas materias o acorta los nombres.',
+      }
+      setError(messages[err?.message] || 'No se pudo crear el PDF. Intenta con otra foto o PDF.')
     } finally {
       setBusy(false)
     }
@@ -600,43 +612,28 @@ export default function App() {
             {busy ? <LoaderCircle className="spin" size={20} /> : <ChevronRight size={20} />}
             {busy ? 'Preparando…' : 'Continuar al paso 2'}
           </button>
-          <div className="priority-note" role="alert" aria-live="polite" style={{ marginTop: '16px' }}>
-            <span className="priority-note-icon" style={{ width: '42px', height: '42px' }}>
-              <Clock3 size={20} />
-            </span>
-            <div className="priority-note-content">
-              <strong>⛔ HORARIO OBLIGATORIO DE PAGO — LEE ANTES DE CONTINUAR</strong>
+          <aside className="notice notice-pay">
+            <Clock3 size={18} />
+            <div>
+              <strong>Pago: lunes a viernes, 9:00 a 17:00</strong>
               <p>
-                Pagos en <b>banco o banca electrónica</b> solo de <b style={{ color: '#611232' }}>lunes a viernes de 9:00 AM a 5:00 PM</b>.
-                <span style={{ display: 'block', marginTop: '4px', color: '#9B2247', fontWeight: 900, fontSize: '13px' }}>
-                  ⚠️ Si pagas fuera de esos días u horarios, tu pago NO se hace válido.
+                Fuera de ese horario tu pago <b>no es válido</b> · Costo <b>$101 por examen</b> (2 materias = $202).
+              </p>
+              <p className="notice-pay-official">
+                <AlertTriangle size={13} />
+                <span>
+                  Paga solo en formas oficiales a la cuenta de la <b>Secretaría de Educación</b>. No pagues a terceros ni intermediarios.
                 </span>
               </p>
-              <span
-                style={{
-                  display: 'block',
-                  marginTop: '6px',
-                  padding: '8px 10px',
-                  background: 'white',
-                  border: '1px solid #E6D194',
-                  borderRadius: '10px',
-                  fontSize: '12.5px',
-                  color: '#161A1D',
-                  fontWeight: 700,
-                  lineHeight: 1.4,
-                }}
-              >
-                Costo: $101 por examen — Ej. 2 materias = $202
-              </span>
             </div>
-          </div>
-          <div className="whatsapp-mandatory">
-            <MessageCircle size={16} />
+          </aside>
+
+          <p className="step-note">
+            <MessageCircle size={15} />
             <span>
-              <b>Obligatorio:</b> al terminar debes enviar tu PDF por WhatsApp a <b>Oficina 3006 (+52 1 783 208 5248)</b>. Si no lo envías, <b>NO es válido bajo ninguna circunstancia</b>.
+              Al terminar, envía tu PDF por WhatsApp a la oficina <b>+52 1 783 208 5248</b>. Sin envío <b>no es válida</b>.
             </span>
-          </div>
-          <p style={{ textAlign: 'center', color: '#98989A', fontSize: '11px', margin: '10px 0 0' }}>Tip: si no subes boucher no puedes continuar.</p>
+          </p>
         </section>
       )}
 
@@ -652,10 +649,6 @@ export default function App() {
                 <p>Completa lo tuyo. Oficina ya está en <strong>3006</strong>. Todo queda guardado aquí mismo.</p>
               </div>
             </div>
-
-            <button type="button" className="back-link" onClick={() => goToStep(1)}>
-              <ArrowLeft size={15} /> Volver al boucher
-            </button>
 
             {lastProfile && (
               <button type="button" className="saved-profile-card" onClick={useSavedProfile}>
@@ -704,89 +697,67 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="exam-list" style={{ gridTemplateColumns: '1fr' }}>
+              <div className="exam-list">
                 {form.exams.map((exam, index) => {
                   const display = examQueries[index] ?? getExamDisplay(exam)
                   const suggestions = openExamIndex === index ? getSuggestions(display) : []
-                  const hasSuggestions = suggestions.length > 0
                   return (
-                    <div key={index} style={{ position: 'relative' }}>
-                      <label className="field" style={{ display: 'grid', gap: '6px' }}>
-                        <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          Materia {index + 1}
-                          <button type="button" className="delete-exam" style={{ width: '28px', height: '28px' }} onClick={() => deleteExam(index)} aria-label="Quitar materia">
-                            <Trash2 size={14} />
-                          </button>
-                        </span>
-                        <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                          <Search size={16} style={{ position: 'absolute', left: '11px', color: '#667085', pointerEvents: 'none' }} />
-                          <input
-                            value={display}
-                            onChange={(e) => {
-                              setExamFromDisplay(index, e.target.value)
+                    <div className="exam-item" key={index}>
+                      <div className="exam-item-head">
+                        <span>Materia {index + 1}</span>
+                        <button
+                          type="button"
+                          className="delete-exam"
+                          onClick={() => deleteExam(index)}
+                          aria-label={`Quitar materia ${index + 1}`}
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
+
+                      <div className="exam-input-wrap">
+                        <Search size={16} className="exam-input-icon" />
+                        <input
+                          value={display}
+                          onChange={(e) => {
+                            setExamFromDisplay(index, e.target.value)
+                            setOpenExamIndex(index)
+                          }}
+                          onFocus={() => setOpenExamIndex(index)}
+                          onBlur={() => setTimeout(() => setOpenExamIndex((c) => (c === index ? null : c)), 180)}
+                          placeholder="Ej. 4 o Ser social y sociedad"
+                          aria-label={`Materia ${index + 1}`}
+                        />
+                        {display && (
+                          <button
+                            type="button"
+                            className="exam-clear"
+                            onClick={() => {
+                              setExamFromDisplay(index, '')
                               setOpenExamIndex(index)
                             }}
-                            onFocus={() => setOpenExamIndex(index)}
-                            onBlur={() => setTimeout(() => setOpenExamIndex((c) => (c === index ? null : c)), 180)}
-                            placeholder="Ej. 4 o Ser social y sociedad"
-                            style={{ paddingLeft: '32px', paddingRight: '36px' }}
-                          />
-                          {display && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setExamFromDisplay(index, '')
-                                setOpenExamIndex(index)
-                              }}
-                              style={{ position: 'absolute', right: '6px', width: '28px', height: '28px', border: 0, background: 'transparent', cursor: 'pointer', display: 'grid', placeItems: 'center', color: '#667085' }}
-                            >
-                              <X size={16} />
-                            </button>
-                          )}
-                        </div>
-                      </label>
-                      {openExamIndex === index && hasSuggestions && (
-                        <div
-                            style={{
-                            position: 'absolute',
-                            top: '100%',
-                            left: 0,
-                            right: 0,
-                            marginTop: '6px',
-                            background: 'white',
-                            border: '1px solid #d0d5dd',
-                            borderRadius: '12px',
-                            boxShadow: '0 16px 40px rgba(97 18 50 /18%)',
-                            zIndex: 60,
-                            overflow: 'hidden',
-                            maxHeight: '220px',
-                            overflowY: 'auto',
-                          }}
-                        >
+                            aria-label={`Borrar materia ${index + 1}`}
+                          >
+                            <X size={16} />
+                          </button>
+                        )}
+                      </div>
+
+                      {openExamIndex === index && suggestions.length > 0 && (
+                        <div className="exam-suggest">
                           {suggestions.map((s) => (
                             <button
                               key={s.number}
                               type="button"
+                              className="exam-suggest-option"
                               onMouseDown={(e) => e.preventDefault()}
                               onClick={() => selectSuggestion(index, s)}
-                              style={{
-                                width: '100%',
-                                display: 'flex',
-                                gap: '10px',
-                                alignItems: 'center',
-                                padding: '10px 12px',
-                                border: 0,
-                                borderBottom: '1px solid #edf0f4',
-                                background: 'white',
-                                textAlign: 'left',
-                                cursor: 'pointer',
-                              }}
                             >
-                              <span style={{ minWidth: '28px', height: '28px', display: 'grid', placeItems: 'center', background: '#fdf0f2', color: '#9B2247', border: '1px solid #E6D194', borderRadius: '7px', fontWeight: 800, fontSize: '11px' }}>{s.number}</span>
-                              <span style={{ fontSize: '12.5px', color: '#161A1D', lineHeight: 1.3 }}>{s.name}</span>
+                              <span className="exam-suggest-number">{s.number}</span>
+                              <span className="exam-suggest-name">{s.name}</span>
                             </button>
                           ))}
-                          <div style={{ padding: '8px 12px', color: '#667085', fontSize: '11px', background: '#f8fafc' }}>¿No está? Sigue escribiendo y se guardará tal cual.</div>
+                          <div className="exam-suggest-note">¿No está? Sigue escribiendo y se guardará tal cual.</div>
                         </div>
                       )}
                     </div>
