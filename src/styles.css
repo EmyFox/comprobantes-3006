@@ -892,26 +892,6 @@ input:focus {
   gap: 8px;
 }
 
-.confidence {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 10.5px;
-  font-weight: 800;
-}
-
-.confidence.good {
-  color: var(--green);
-}
-
-.confidence.warn {
-  color: var(--yellow);
-}
-
-.confidence.bad {
-  color: var(--red);
-}
-
 .exams-card {
   margin-top: 24px;
   padding-top: 21px;

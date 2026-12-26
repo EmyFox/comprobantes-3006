@@ -2,6 +2,20 @@
 
 Formato `MAYOR.MENOR.PARCHE`.
 
+## 1.2.0 — 2026-12-26
+
+Renombre final para portafolio, licencia y limpieza de código.
+
+- **Repositorio:** `comprobantes-3006` (antes `oficina-3006-comprobantes`).
+- **Licencia:** pasa a **uso con permiso — todos los derechos reservados**
+  (`LICENSE`); se retira MIT. El código se publica únicamente para consulta y
+  evaluación de portafolio.
+- **Limpieza:** se elimina el componente sin uso `Confidence.jsx`, sus estilos y
+  la persistencia muerta de preferencias (`baucher:settings`); se retira el icono
+  sin uso `public/icon-64.png`.
+- **README:** nueva sección «Retos técnicos del proyecto» y enlaces al
+  repositorio nuevo.
+
 ## 1.1.0 — 2026-12-26
 
 Renombre y documentación profesional. Sin cambios de comportamiento para la

@@ -12,7 +12,7 @@ terceros.
 | Comprobante de pago (imagen/PDF) | Se muestra y se incrusta en el PDF generado | **No**. Vive solo en memoria mientras la pestaña está abierta. |
 | Nombre, matrícula, etapa, oficina | Se imprimen en el PDF y en el mensaje de WhatsApp | Solo si se activa «Recordar mis datos» (nombre, matrícula, etapa y oficina; nunca materias ni comprobante). |
 | Materias | Se imprimen en el PDF | No. |
-| Perfil y preferencias | Comodidad para la siguiente solicitud | IndexedDB del navegador (`baucher:last-profile`, `baucher:settings`) solo con «Recordar». |
+| Perfil | Comodidad para la siguiente solicitud | IndexedDB del navegador (`baucher:last-profile`) solo con «Recordar mis datos». |
 
 ## Qué sale del dispositivo
 

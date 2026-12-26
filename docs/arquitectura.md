@@ -20,7 +20,7 @@ que se instala en el navegador y hace todo el trabajo en el dispositivo.
 │         → descarga + enlace wa.me a Oficina 3006                                       │
 │                                                                                        │
 │  lib/validation.js (Zod)      lib/storage.js (idb-keyval)      lib/known.js           │
-│  components/ (Progress, Confidence, PWAInstall)                                        │
+│  components/ (Progress, PWAInstall)                                                    │
 │  Service Worker + manifest (vite-plugin-pwa / Workbox)                                 │
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -72,12 +72,12 @@ cualquier otra materia).
 
 ## Persistencia local (`src/lib/storage.js`)
 
-- `idb-keyval` sobre IndexedDB: claves `baucher:last-profile` (sin `exams`) y
-  `baucher:settings`.
-- `rememberProfile` está **desactivado por defecto**; si se activa solo guarda
+- `idb-keyval` sobre IndexedDB: una sola clave, `baucher:last-profile` (sin
+  `exams`).
+- Recordar datos está **desactivado por defecto**; si se activa solo guarda
   `nombre`, `matrícula`, `etapa` y `oficina`. Se puede borrar con
   «Borrar mis datos».
-- No se guarda el comprobante ni el PDF generado.
+- No se guarda el comprobante, las materias ni el PDF generado.
 
 ## PWA y sin conexión
 

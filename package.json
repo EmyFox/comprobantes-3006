@@ -1,9 +1,9 @@
 {
-  "name": "oficina-3006-comprobantes",
+  "name": "comprobantes-3006",
   "private": true,
   "description": "PWA offline para convertir un comprobante de pago en una solicitud de examen de la Oficina 3006 (Preparatoria Abierta, Tuxpan, Veracruz)",
-  "version": "1.1.0",
-  "license": "MIT",
+  "version": "1.2.0",
+  "license": "UNLICENSED",
   "type": "module",
   "engines": {
     "node": ">=20"

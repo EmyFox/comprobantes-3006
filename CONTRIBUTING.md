@@ -43,5 +43,8 @@ y su impacto en privacidad y accesibilidad.
 
 ## Licencia
 
-Al contribuir aceptas que tus aportaciones se publiquen bajo la licencia **MIT**
-del proyecto (`LICENSE`).
+El proyecto se publica bajo una licencia de **uso con permiso — todos los
+derechos reservados** (`LICENSE`): se puede consultar y evaluar, pero cualquier
+uso, copia, modificación o distribución requiere autorización previa y por
+escrito del autor. Al enviar una contribución aceptas que se incorpore al
+proyecto bajo esos mismos términos.

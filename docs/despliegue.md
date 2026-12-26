@@ -17,7 +17,7 @@ El repositorio incluye `netlify.toml` listo para usar:
 Pasos:
 
 1. En Netlify: **Add new site → Import an existing project** y elige el
-   repositorio `EmyFox/oficina-3006-comprobantes`.
+   repositorio `EmyFox/comprobantes-3006`.
 2. Netlify detecta `netlify.toml`; no hay que capturar variables de entorno.
 3. Publica. Cada push a la rama principal (o un deploy manual) reconstruye el
    sitio.

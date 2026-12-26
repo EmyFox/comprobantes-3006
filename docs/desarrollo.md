@@ -39,12 +39,11 @@ src/
   styles.css             Estilos, accesibilidad y responsive
   components/
     Progress.jsx         Indicador de pasos
-    Confidence.jsx       Indicador de validación
     PWAInstall.jsx       Instalación Android / guía iOS
   lib/
     known.js             22 módulos (KNOWN_EXAMS), DEFAULT_EXAMS, REQUIRED_FIELDS
     pdf.js               planLayout + createVoucherPdf + downloadPdf
-    storage.js           Perfil y preferencias con idb-keyval
+    storage.js           Perfil local opcional con idb-keyval
     validation.js        voucherSchema (Zod)
 public/                  Iconos de la PWA (png, ico, svg)
 scripts/check-pdf.mjs    Prueba de estrés del generador

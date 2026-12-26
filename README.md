@@ -7,7 +7,7 @@ Tuxpan, Veracruz**.
 El procesamiento ocurre en el navegador: no requiere backend, no sube
 fotografías y no envía datos automáticamente a terceros.
 
-**Repositorio:** `EmyFox/oficina-3006-comprobantes` · **Stack:** React 18 + Vite 6 + `pdf-lib` + PWA · **Licencia:** MIT
+**Repositorio:** `EmyFox/comprobantes-3006` · **Stack:** React 18 + Vite 6 + `pdf-lib` + PWA · **Licencia:** uso con permiso (ver [`LICENSE`](LICENSE))
 
 ## Funcionalidades
 
@@ -25,6 +25,22 @@ fotografías y no envía datos automáticamente a terceros.
   `nombre`, `matrícula`, `etapa` y `oficina`).
 - Interfaz accesible: objetivos táctiles amplios, foco visible y respeto por
   `prefers-reduced-motion`.
+
+## Retos técnicos del proyecto
+
+- **PDF garantizado en una sola hoja:** `planLayout` prueba tamaños de fuente y
+  columnas y `flowFits` verifica que todo quepa en una página carta; si el
+  contenido es imposible lanza `CONTENT_TOO_LONG` en lugar de recortar o crear
+  una segunda hoja. Lo respalda una prueba de estrés con ~28 casos límite.
+- **Offline-first real:** PWA con Workbox que precachea la app y funciona sin
+  conexión; sin backend, sin cuentas y sin envío de archivos.
+- **Incrustar comprobantes de cualquier tipo:** imágenes redibujadas a JPEG en
+  canvas y PDF de una página incrustados con `pdf-lib`; PDF de varias hojas,
+  archivos corruptos y HEIC se detectan con mensajes claros.
+- **Validación y catálogo:** esquemas Zod para todos los campos, catálogo de los
+  22 módulos con búsqueda sin acentos y texto libre controlado.
+- **Calidad:** pruebas unitarias con `node:test` y verificación automática del
+  generador de PDF.
 
 ## Capturas
 
@@ -84,7 +100,7 @@ Detalle completo en [`docs/privacidad.md`](docs/privacidad.md) y
 | `zod` | Validación de nombre, matrícula, etapa, oficina y materias |
 | `idb-keyval` | Perfil y preferencias locales opcionales (IndexedDB) |
 | `lucide-react` | Iconografía |
-| `sharp` (dev) | Utilidades de imágenes para capturas/documentación |
+| `sharp` (dev) | Generación local de imágenes de documentación (no entra al bundle) |
 
 ## Desarrollo
 
@@ -109,7 +125,7 @@ carga de imágenes/PDF, la generación del PDF y la instalación de la PWA.
 │   ├── App.jsx              Flujo de 3 pasos, estado y descarga
 │   ├── main.jsx             Punto de entrada + registro del Service Worker
 │   ├── styles.css           Estilos, accesibilidad y responsive
-│   ├── components/          Progress, Confidence, PWAInstall
+│   ├── components/          Progress, PWAInstall
 │   └── lib/
 │       ├── known.js         Catálogo de 22 módulos y campos requeridos
 │       ├── pdf.js           Plan de diseño y creación del PDF (1 hoja)
@@ -140,4 +156,8 @@ carga de imágenes/PDF, la generación del PDF y la instalación de la PWA.
 
 ## Licencia
 
-MIT — ver [`LICENSE`](LICENSE).
+**Uso con permiso — todos los derechos reservados.** Ver [`LICENSE`](LICENSE).
+El código se publica únicamente para consulta y evaluación de portafolio;
+cualquier uso (comercial, institucional, interno o en producción), copia,
+modificación o distribución requiere autorización previa y por escrito del
+autor. Las dependencias de terceros conservan sus propias licencias.
