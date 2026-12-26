@@ -441,8 +441,8 @@ export default function App() {
             <ClipboardCheck size={22} />
           </span>
           <div>
-            <strong>OFICINA 3006 GENERADOR DE SOLICITUD</strong>
-            <span>Oficina 3006 · Fácil y rápido</span>
+            <strong>OFICINA 3006 · COMPROBANTES</strong>
+            <span>Generador de solicitud de examen</span>
           </div>
         </div>
         <button type="button" className="help-button" onClick={() => setShowHelp((c) => !c)}>

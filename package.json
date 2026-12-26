@@ -1,13 +1,18 @@
 {
-  "name": "convertidor-comprobantes-cepa",
-  "private": false,
-  "description": "PWA offline para convertir comprobantes de pago en solicitudes de examen de CEPA",
-  "version": "1.0.0",
+  "name": "oficina-3006-comprobantes",
+  "private": true,
+  "description": "PWA offline para convertir un comprobante de pago en una solicitud de examen de la Oficina 3006 (Preparatoria Abierta, Tuxpan, Veracruz)",
+  "version": "1.1.0",
+  "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test tests/validation.test.mjs",
     "check:pdf": "node scripts/check-pdf.mjs"
   },
   "dependencies": {

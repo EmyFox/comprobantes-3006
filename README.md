@@ -1,151 +1,143 @@
-# Convertidor de comprobantes CEPA
+# Oficina 3006 · Comprobantes
 
-PWA instalable y **100 % offline** para convertir un comprobante de pago en una
-solicitud de examen. El procesamiento ocurre en el navegador: no requiere
-backend, no sube fotografías y no envía datos automáticamente a terceros.
+PWA instalable y **100 % offline** que convierte un **comprobante de pago** en
+una **solicitud de examen** para la **Oficina 3006 de Preparatoria Abierta,
+Tuxpan, Veracruz**.
+
+El procesamiento ocurre en el navegador: no requiere backend, no sube
+fotografías y no envía datos automáticamente a terceros.
+
+**Repositorio:** `EmyFox/oficina-3006-comprobantes` · **Stack:** React 18 + Vite 6 + `pdf-lib` + PWA · **Licencia:** MIT
 
 ## Funcionalidades
 
-- Carga de un comprobante en JPG, PNG, WEBP o PDF.
-- Vista previa, validación de formato, detección de archivos HEIC y límite de
-  12 MB para mantener el flujo usable en teléfonos.
-- Captura de nombre, matrícula, etapa, oficina y una o más materias.
-- Catálogo de materias con búsqueda tolerante a mayúsculas y acentos.
-- Generación de PDF con `pdf-lib` en **una sola hoja**: el texto se ajusta solo
-  (fuente y columnas) y el comprobante se escala completo, sin recortes ni
-  páginas extra. Si el contenido es imposible de encajar, se avisa en vez de
-  perder información.
-- Almacenamiento local opcional de datos básicos mediante IndexedDB.
-- Instalación como PWA en Android, iOS y navegadores de escritorio.
+- Carga de un comprobante en **JPG, PNG, WEBP o PDF** (máximo 12 MB), con vista
+  previa y detección de HEIC de iPhone.
+- Captura de **nombre, matrícula, etapa, oficina y una o más materias**, con
+  catálogo de los 22 módulos y búsqueda tolerante a mayúsculas y acentos.
+- Generación del **PDF de solicitud en una sola hoja**: el texto se ajusta solo
+  y el comprobante se escala completo, sin recortes ni páginas extra.
+- **Envío por WhatsApp** a la Oficina 3006 con el resumen de la solicitud; sin
+  ese envío la solicitud no es válida.
+- **Instalación como PWA** en Android, iOS y navegadores de escritorio, con
+  funcionamiento sin conexión.
+- Recordar datos básicos es **opcional** (desactivado por defecto, solo
+  `nombre`, `matrícula`, `etapa` y `oficina`).
 - Interfaz accesible: objetivos táctiles amplios, foco visible y respeto por
   `prefers-reduced-motion`.
 
-## Capturas de pantalla
+## Capturas
 
-Flujo completo en tres pasos, capturado en la app real (escritorio 1280×800
-y móvil 390×844):
+Flujo completo en tres pasos, capturado de la app real (escritorio 1280×800 y
+móvil 390×844):
 
-### 1. Sube tu comprobante (escritorio)
+| Paso 1 · Sube tu comprobante | Paso 2 · Anota tus datos | Paso 3 · Descarga y envía |
+|---|---|---|
+| ![Paso 1 en escritorio](docs/capturas/inicio-escritorio.png) | ![Paso 2 en escritorio](docs/capturas/captura-datos-escritorio.png) | ![Paso 3 en escritorio](docs/capturas/descarga-escritorio.png) |
 
-![Paso 1 en escritorio: subir el comprobante de pago](docs/screenshots/inicio-escritorio.png)
+![Paso 1 en móvil](docs/capturas/inicio-movil.png)
 
-### 2. Anota tus datos (escritorio)
+> **Datos ficticios:** todas las capturas usan datos sintéticos de demostración
+> (`ALUMNA DEMO`, matrícula `263000000001`, etapa `2609B`) y el comprobante
+> visible es `docs/capturas/demo-voucher.png`, una imagen generada solo para la
+> documentación y marcada como **COMPROBANTE DEMO — SIN VALOR**. No contiene
+> datos de ninguna persona real.
 
-![Paso 2 en escritorio: formulario con datos y comprobante cargado](docs/screenshots/captura-datos-escritorio.png)
+## Uso en 3 pasos
 
-### 3. Descarga y envía (escritorio)
-
-![Paso 3 en escritorio: solicitud creada, botones de WhatsApp y descarga](docs/screenshots/descarga-escritorio.png)
-
-### 1. Sube tu comprobante (móvil)
-
-![Paso 1 en un teléfono: subir el comprobante de pago](docs/screenshots/inicio-movil.png)
-
-> **Datos ficticios:** todas las capturas usan datos sintéticos de
-> demostración (`ALUMNA DEMO`, matrícula `263000000001`, etapa `2609B`) y el
-> comprobante visible es `docs/demo-voucher.png`, una imagen generada solo
-> para la documentación, marcada como **COMPROBANTE DEMO — SIN VALOR**. No
-> contiene datos de ninguna persona real.
-
-## Uso (3 pasos)
-
-1. **Sube tu comprobante:** foto (JPG, PNG, WEBP) o PDF de tu pago, máximo
-   12 MB. Sin comprobante no se puede continuar. Si tu foto es HEIC de
-   iPhone, cambia a «Más compatible» en Ajustes > Cámara y vuelve a tomarla.
+1. **Sube tu comprobante:** foto (JPG, PNG, WEBP) o PDF del pago, máximo 12 MB.
+   Sin comprobante no se puede continuar. Si la foto es HEIC de iPhone, cambia a
+   «Más compatible» en Ajustes → Cámara y vuelve a tomarla.
 2. **Anota tus datos:** nombre completo, matrícula (8 a 16 dígitos), etapa
-   (ej. `2609B`) y materias (escribe el número o el nombre y elige de la
+   (p. ej. `2609B`) y materias (escribe el número o el nombre y elige de la
    lista). La oficina ya viene con `3006`.
 3. **Descarga y envía:** la app genera el PDF y lo descarga. **Obligatorio:**
-   envíalo por WhatsApp a Oficina 3006 (+52 1 783 208 5248); sin ese envío
-   la solicitud **no es válida**.
+   envíalo por WhatsApp a la Oficina 3006; sin ese envío la solicitud **no es
+   válida**.
 
-Costo de referencia: **$101 por examen** (ej. 2 materias = $202). Pagos en
-banco o banca electrónica solo de **lunes a viernes, 9:00 AM a 5:00 PM**;
-fuera de ese horario el pago no se hace válido. Verifica siempre los
-requisitos vigentes con la oficina antes de pagar.
+Costo de referencia: **$101 por examen** (p. ej. 2 materias = $202). Pagos en
+banco o banca electrónica solo de **lunes a viernes, 9:00 AM a 5:00 PM**; fuera
+de ese horario el pago no se hace válido. Verifica siempre los requisitos
+vigentes con la oficina antes de pagar.
 
 ## Privacidad
 
-Los archivos seleccionados se procesan en el dispositivo y no se envían a un
-servidor desde esta aplicación. Si se activa la opción de recordar datos, solo
-se guardan localmente `nombre`, `matrícula`, `etapa` y `oficina`; la opción está
-desactivada por defecto y puede eliminarse desde la aplicación o el navegador.
+- Los archivos seleccionados **se procesan en el dispositivo** y no se envían a
+  ningún servidor desde esta aplicación.
+- Si se activa «recordar datos», solo se guardan localmente `nombre`,
+  `matrícula`, `etapa` y `oficina` en IndexedDB; se puede borrar desde la app o
+  el navegador.
+- Esta aplicación **genera un documento**: la persona usuaria debe verificar los
+  datos, requisitos, costos, horarios y canales de entrega vigentes. No
+  sustituye las instrucciones oficiales de la institución.
 
-Esta aplicación genera un documento; la persona usuaria debe verificar los
-datos, requisitos, costos, horarios y canales de entrega vigentes antes de
-utilizar la solicitud. El repositorio no sustituye las instrucciones oficiales
-de la institución correspondiente.
+Detalle completo en [`docs/privacidad.md`](docs/privacidad.md) y
+[`SECURITY.md`](SECURITY.md).
 
-## Requisitos
+## Tecnología
 
-- Node.js 20 o posterior.
-- npm 10 o posterior.
-- Un navegador moderno con soporte para IndexedDB y Service Workers para usar
-  las capacidades PWA.
+| Pieza | Uso |
+|---|---|
+| React 18 + Vite 6 | Interfaz y compilación |
+| `vite-plugin-pwa` (Workbox) | Service Worker, manifest e instalación offline |
+| `pdf-lib` | Generación del PDF de una hoja e incrustación del comprobante |
+| `zod` | Validación de nombre, matrícula, etapa, oficina y materias |
+| `idb-keyval` | Perfil y preferencias locales opcionales (IndexedDB) |
+| `lucide-react` | Iconografía |
+| `sharp` (dev) | Utilidades de imágenes para capturas/documentación |
 
-## Instalación y desarrollo
+## Desarrollo
+
+Requisitos: **Node.js 20+** y npm 10+.
 
 ```bash
-git clone https://github.com/EmyFox/convertidor-comprobantes-cepa.git
-cd convertidor-comprobantes-cepa
-npm ci
-npm run dev
+npm ci            # Instalar dependencias
+npm run dev       # Servidor de desarrollo (http://localhost:5173)
+npm test          # Pruebas de validación (node:test)
+npm run check:pdf # Verifica que el PDF siempre sea una sola hoja
+npm run build     # Compilación de producción en dist/
+npm run preview   # Sirve dist/ localmente
 ```
 
-Vite mostrará la dirección local en la terminal, normalmente
-`http://localhost:5173`.
-
-## Comandos
-
-| Comando | Uso |
-| --- | --- |
-| `npm ci` | Instala las dependencias desde `package-lock.json`. |
-| `npm run dev` | Inicia el servidor de desarrollo de Vite. |
-| `npm run build` | Genera la versión de producción en `dist/`. |
-| `npm run preview` | Sirve localmente la compilación de producción. |
-
-Antes de desplegar, ejecuta `npm run build` y prueba la carga de imágenes, la
-generación del PDF y la instalación PWA en el navegador objetivo.
-
-## Despliegue
-
-El proyecto incluye configuración para Netlify en `netlify.toml`:
-
-1. Importa este repositorio en Netlify.
-2. Usa `npm run build` como comando de compilación.
-3. Usa `dist` como directorio de publicación.
-
-También puedes publicar manualmente el contenido generado en `dist/` en
-cualquier hosting estático que soporte HTTPS. HTTPS es necesario para que los
-Service Workers funcionen fuera de `localhost`.
+Antes de publicar, ejecuta `npm run build` y prueba en el navegador objetivo la
+carga de imágenes/PDF, la generación del PDF y la instalación de la PWA.
 
 ## Estructura
 
 ```text
-src/
-  App.jsx                       Flujo principal de captura y generación.
-  main.jsx                      Punto de entrada de React.
-  styles.css                    Estilos, accesibilidad y responsive.
-  components/
-    Confidence.jsx              Indicador visual de validación.
-    Progress.jsx                 Progreso del flujo.
-    PWAInstall.jsx               Instalación en Android y guía para iOS.
-  lib/
-    known.js                    Catálogo de materias.
-    pdf.js                      Construcción del PDF.
-    storage.js                   Persistencia local con idb-keyval.
-    validation.js                Validaciones con Zod.
-public/                          Iconos y recursos estáticos de la PWA.
+├── src/
+│   ├── App.jsx              Flujo de 3 pasos, estado y descarga
+│   ├── main.jsx             Punto de entrada + registro del Service Worker
+│   ├── styles.css           Estilos, accesibilidad y responsive
+│   ├── components/          Progress, Confidence, PWAInstall
+│   └── lib/
+│       ├── known.js         Catálogo de 22 módulos y campos requeridos
+│       ├── pdf.js           Plan de diseño y creación del PDF (1 hoja)
+│       ├── storage.js       Perfil y preferencias en IndexedDB
+│       └── validation.js    Esquemas Zod
+├── public/                  Iconos y recursos estáticos de la PWA
+├── scripts/check-pdf.mjs    Prueba de estrés del generador de PDF
+├── tests/                   Pruebas unitarias (node:test)
+├── docs/                    Documentación, capturas y comprobante demo
+├── index.html               Metadatos, tema y splash
+├── vite.config.js           Configuración de Vite + PWA (manifest, Workbox)
+└── netlify.toml             Cabeceras de seguridad y despliegue estático
 ```
 
-## Contribuciones
+## Documentación
 
-Las mejoras son bienvenidas mediante issues y pull requests. No incluyas
-credenciales, archivos `.env`, fotografías de comprobantes, documentos con
-datos personales, `node_modules`, `dist` ni logs. Revisa `.gitignore` antes de
-crear un commit.
+| Documento | Contenido |
+|---|---|
+| [`docs/README.md`](docs/README.md) | Índice de la documentación |
+| [`docs/arquitectura.md`](docs/arquitectura.md) | Flujo de datos, módulos, PDF y PWA |
+| [`docs/uso.md`](docs/uso.md) | Guía para la persona usuaria y la oficina |
+| [`docs/privacidad.md`](docs/privacidad.md) | Tratamiento de datos personales y del comprobante |
+| [`docs/desarrollo.md`](docs/desarrollo.md) | Entorno, comandos, pruebas y cómo extender el catálogo |
+| [`docs/despliegue.md`](docs/despliegue.md) | Publicación estática (Netlify) y cabeceras |
+| [`CHANGELOG.md`](CHANGELOG.md) | Historial de versiones |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Cómo contribuir sin romper la privacidad |
+| [`SECURITY.md`](SECURITY.md) | Política de seguridad |
 
 ## Licencia
 
-Este proyecto se distribuye bajo la licencia MIT. Consulta [LICENSE](LICENSE)
-para conocer los permisos y las condiciones completas.
+MIT — ver [`LICENSE`](LICENSE).

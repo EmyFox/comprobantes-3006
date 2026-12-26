@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'icon.svg'],
       manifest: {
-        name: 'OFICINA 3006 GENERADOR DE SOLICITUD',
+        name: 'Oficina 3006 · Comprobantes',
         short_name: 'Oficina 3006',
-        description: 'Genera tu solicitud en 2 pasos y envíala por WhatsApp a Oficina 3006. Si no la envías no es válida.',
+        description: 'Convierte tu comprobante de pago en una solicitud de examen y envíala por WhatsApp a la Oficina 3006. Sin envío no es válida.',
         lang: 'es-MX',
         dir: 'ltr',
         theme_color: '#9B2247',

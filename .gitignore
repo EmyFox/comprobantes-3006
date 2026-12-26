@@ -7,3 +7,6 @@ dev-dist
 .DS_Store
 Thumbs.db
 *.log
+
+# Material de difusión local (no forma parte de la documentación del producto)
+docs/linkedin/
